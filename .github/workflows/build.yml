@@ -14,8 +14,9 @@ jobs:
           gradle-version: 9.2.1
       - name: Build mod
         run: |
+          for z in *.zip; do if [ -f "$z" ]; then unzip -oq "$z"; fi; done
           f=$(find . -name build.gradle | head -n 1)
-          if [ -z "$f" ]; then echo "build.gradle not found. Files in repo:"; find . -type f -not -path './.git/*'; exit 1; fi
+          if [ -z "$f" ]; then echo "build.gradle not found. Files:"; find . -type f -not -path './.git/*'; exit 1; fi
           cd "$(dirname "$f")"
           gradle build
       - uses: actions/upload-artifact@v4
